@@ -1,0 +1,16 @@
+.env
+.venv/
+__pycache__/
+.pytest_cache/
+*.pyc
+
+# Local RAG data can be rebuilt with scripts/ingest_sidefx_docs.py.
+data/*.json
+data/*.sqlite
+data/knowledge/
+
+# OS/editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

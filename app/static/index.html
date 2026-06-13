@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Houdini RAG Assistant</title>
+    <link rel="stylesheet" href="/static/styles.css" />
+    <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <div class="brand">
+          <div class="brand-mark">H</div>
+          <div>
+            <strong>Houdini RAG Assistant</strong>
+            <span>本地 FX 知识库</span>
+          </div>
+        </div>
+        <nav>
+          <button class="nav-item active" data-mode="Ask"><i data-lucide="message-square-text"></i><span>问答</span></button>
+          <button class="nav-item" data-mode="Knowledge"><i data-lucide="database"></i><span>知识库</span></button>
+          <button class="nav-item" data-mode="Nodes"><i data-lucide="blocks"></i><span>节点速查</span></button>
+          <button class="nav-item" data-mode="VEX"><i data-lucide="code-2"></i><span>VEX</span></button>
+          <button class="nav-item" data-mode="Upload"><i data-lucide="upload-cloud"></i><span>上传</span></button>
+        </nav>
+        <div class="tag-stack">
+          <button class="tag-filter active" data-tag="">全部</button>
+          <button class="tag-filter" data-tag="SOP">SOP</button>
+          <button class="tag-filter" data-tag="DOP">DOP</button>
+          <button class="tag-filter" data-tag="VEX">VEX</button>
+          <button class="tag-filter" data-tag="Karma">Karma</button>
+          <button class="tag-filter" data-tag="Solaris">Solaris</button>
+        </div>
+        <div class="side-status">
+          <span id="healthDot"></span>
+          <span id="healthStatus">连接中</span>
+        </div>
+      </aside>
+
+      <main class="workspace">
+        <header class="topbar">
+          <div>
+            <p class="eyebrow">Houdini 知识工作台</p>
+            <h1>提问、验证，并沉淀你的本地 Houdini 知识库。</h1>
+          </div>
+          <div class="top-actions">
+            <div class="search-box">
+              <i data-lucide="search"></i>
+              <input id="quickSearch" placeholder="搜索 SOP、VEX、Karma..." />
+            </div>
+            <span id="modelStatus" class="status-pill">DeepSeek 检查中</span>
+          </div>
+        </header>
+
+        <section class="layout">
+          <section class="panel chat-panel">
+            <div class="panel-title">
+              <div>
+                <h2>问答助手</h2>
+                <p id="platformPositioning">正在加载 Houdini RAG 工作台...</p>
+              </div>
+              <button id="clearChat" title="清空对话"><i data-lucide="trash-2"></i></button>
+            </div>
+            <div id="scenarioButtons" class="prompt-grid"></div>
+            <div id="chatLog" class="chat-log"></div>
+            <div class="composer">
+              <textarea id="chatInput" rows="3" placeholder="Copy to Points 节点怎么用？"></textarea>
+              <button id="sendChat"><i data-lucide="send"></i><span>提问</span></button>
+            </div>
+          </section>
+
+          <aside class="right-rail">
+            <section class="panel sources-panel">
+              <div class="panel-title compact">
+                <div>
+                  <h2>来源片段</h2>
+                  <p>展示本次检索命中的知识片段、标签和相似度。</p>
+                </div>
+                <button id="searchKb" title="检索知识库"><i data-lucide="refresh-cw"></i></button>
+              </div>
+              <div id="kbStats" class="kb-stats">正在读取知识库状态...</div>
+              <textarea id="kbQuery" rows="3">Copy to Points 节点怎么用？</textarea>
+              <div id="kbResults" class="source-list"></div>
+            </section>
+
+            <section class="panel upload-panel" id="uploadPanel">
+              <div class="panel-title compact">
+                <div>
+                  <h2>本地知识库上传</h2>
+                  <p>上传 Markdown 或文本笔记，写入本地向量库。</p>
+                </div>
+              </div>
+              <label class="drop-zone" id="dropZone">
+                <i data-lucide="file-up"></i>
+                <strong>拖入 .md / .txt 笔记</strong>
+                <span>或点击选择文件</span>
+                <input id="fileInput" type="file" accept=".md,.txt,text/markdown,text/plain" />
+              </label>
+              <div id="selectedFile" class="file-row muted">未选择文件</div>
+              <label>标签</label>
+              <div class="upload-tags">
+                <label><input type="checkbox" value="SOP" /> SOP</label>
+                <label><input type="checkbox" value="DOP" /> DOP</label>
+                <label><input type="checkbox" value="VEX" /> VEX</label>
+                <label><input type="checkbox" value="Karma" /> Karma</label>
+                <label><input type="checkbox" value="Solaris" /> Solaris</label>
+              </div>
+              <div class="progress-line"><span id="chunkStatus">0 个片段待写入</span><div><b id="uploadProgress"></b></div></div>
+              <button id="uploadKb"><i data-lucide="upload"></i><span>写入知识库</span></button>
+              <div id="kbIngestResult" class="operation-result"></div>
+            </section>
+          </aside>
+        </section>
+      </main>
+    </div>
+
+    <div id="toastHost" class="toast-host"></div>
+    <script src="/static/app.js"></script>
+  </body>
+</html>
